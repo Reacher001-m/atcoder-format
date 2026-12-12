@@ -1,36 +1,46 @@
-multiset<ll> s;
+#include <bits/stdc++.h>
+using namespace std;
 
-// 追加
-s.insert(x);
+using ll = long long;
 
-// 削除
-s.erase(x);               // 全部
-s.erase(s.find(x));       // 1個（存在保証あり）
+// ABC241 D | 重複も数えて境界から k 番目を探す。k <= 5。
+ll kth(const multiset<ll>& values, int type, ll x, int k) {
+    if (type == 2) {
+        // x 以下の最大値は upper_bound の一つ前。
+        auto it = values.upper_bound(x);
+        for (int i = 0; i < k; ++i) {
+            if (it == values.begin()) return -1;
+            --it;
+        }
+        return *it;
+    }
 
-// 検索
-s.find(x);                // イテレータ
-s.contains(x);            // 存在判定（C++20）
-s.count(x);               // 個数
+    // x 以上の最小値は lower_bound 自身。
+    auto it = values.lower_bound(x);
+    for (int i = 1; i < k && it != values.end(); ++i) ++it;
+    return it == values.end() ? -1 : *it;
+}
 
-// サイズ
-s.size();
-s.empty();
+void solve() {
+    int q;
+    cin >> q;
+    multiset<ll> values;
+    while (q--) {
+        int type;
+        ll x;
+        cin >> type >> x;
+        if (type == 1) {
+            values.insert(x);
+        } else {
+            int k;
+            cin >> k;
+            cout << kth(values, type, x, k) << '\n';
+        }
+    }
+}
 
-// 最小値・最大値（空でない場合）
-*s.begin();
-*s.rbegin();
-
-// 二分探索
-s.lower_bound(x);         // x以上の最初
-s.upper_bound(x);         // xより大きい最初
-
-// イテレータの移動（移動先が存在する場合）
-++it;
---it;
-next(it);
-prev(it);
-
-// 全探索
-for(auto x : s){
-    cout << x << " ";
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    solve();
 }

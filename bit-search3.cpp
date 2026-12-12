@@ -1,62 +1,44 @@
 #include <bits/stdc++.h>
-#include <numeric> 
-#include <functional>
 using namespace std;
 
-#define rep(i,n) for(int i=0;i<(n);i++)
-#define all(v) (v).begin(), (v).end()
-#define rall(v) (v).rbegin(), (v).rend()
-
 using ll = long long;
-using pii = pair<int,int>;
 
-void solve(){
+// ABC147 C | 正直者と仮定した人の証言だけを検証する。
+void solve() {
     int n;
     cin >> n;
-    vector<int> a(n,1);
-    //ここにbit探索を加えてどこからスタートすれば最大値になるか調べる
-    for(int bit = 0; bit<(1<<n); bit++){
-        int sum = 0;
-        for(int k = 0; k<n; k++){
-            if(bit&(1<<k)){
-                rep(i,n){
-                    if(a[i] == 1){
-                        //証言の回数
-                        int A;
-                        cin >> A;
-                        //証言の回数分受け取る
-                        for(int j = 0; j<A; j++){
-                            int x,y;
-                            cin >> x >> y;
-                            a[x] = y;
-                        }
-                    }
-                }
-                sum = max(accumulate(a.begin(), a.end(), 0),sum);
-                cout << sum << endl;
-            }
+    vector<vector<pair<int, int>>> statements(n);
+    for (auto& person : statements) {
+        int count;
+        cin >> count;
+        person.resize(count);
+        for (auto& [target, honest] : person) {
+            cin >> target >> honest;
+            --target;
         }
     }
-    
-    //人数分繰り返す
-    // rep(i,n){
-    //     if(a[i] == 1){
-    //         //証言の回数
-    //         int A;
-    //         cin >> A;
-    //         //証言の回数分受け取る
-    //         for(int j = 0; j<A; j++){
-    //             int x,y;
-    //             cin >> x >> y;
-    //             a[x] = y;
-    //         }
-    //     }
-    // }
-    // sum = max(accumulate(all(a)),sum)
 
-    return;
+    int best = 0;
+    for (int mask = 0; mask < (1 << n); ++mask) {
+        bool valid = true;
+        int count = 0;
+        for (int i = 0; i < n && valid; ++i) {
+            if (!(mask & (1 << i))) continue;
+            ++count;
+            for (auto [target, honest] : statements[i]) {
+                if (((mask >> target) & 1) != honest) {
+                    valid = false;
+                    break;
+                }
+            }
+        }
+        if (valid) best = max(best, count);
+    }
+    cout << best << '\n';
 }
 
-int main(){
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
     solve();
 }

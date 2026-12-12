@@ -8,10 +8,7 @@ using namespace std;
 using ll = long long;
 using pii = pair<int,int>;
 
-//bit探索とは、各要素を選ぶ選ばないの2択をを二進数で表現する方法
-//(1<<n)は、1をn解左へシフトすること
-//if(bit & (1<<i))はたとえば、1101と0001を＆回路を動かしている。この時は、0001となり1番目を選んでいる
-
+// 下から i ビット目が 1 なら a[i] を選ぶ。
 void solve(){
     int n = 4;
     vector<int> a = {3,5,8,2};
