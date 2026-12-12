@@ -11,10 +11,6 @@ using namespace std;
 using ll = long long;
 using pii = pair<int,int>;
 
-#include <iostream>
-#include <map>
-using namespace std;
-
 void solve(){
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
